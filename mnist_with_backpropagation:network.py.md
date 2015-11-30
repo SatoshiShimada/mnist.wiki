@@ -1,21 +1,15 @@
 # network.py
 
-## Using libraries
+## ライブラリ
 * numpy
 
-## network status
-| Layer | Number of neurons |
-|:-----:|:-----------------:|
-| Input Layer | 2 Neuron |
-| Hidden Layer | 3 Neuron |
-| Output Layer | 2 Neuron |
-
+## ネットワークの情報
 | Functions |  |
 |:-------------------:|:----------------:|
 | Activation function | sigmoid function |
 | cost function | mean squared error |
 
-### Using activation function
+### 活性化関数
 ```python
 def sigmoid(x):
     return 1.0 / (1.0 + np.exp(-x))
@@ -25,14 +19,15 @@ def sigmoid_prime(x):
 sigmoid_vec = numpy.vectorize(sigmoid)
 sigmoid_prime_vec = numpy.vectorize(sigmoid_prime)
 ```
-This code is show  
+このコードは以下の関数（シグモイド関数）を表したもの
+さらにそれをnumpy.vectorize()によってベクトル化している
 ```
 f(x) = 1.0 / (1.0 + Exp(-x))
 f'(x) = f(x) * (1.0 + f(x))
 ```
 
 ### class Network
-#### def __init__
+#### __init__ 関数
 ```python
 def __init__(self, layers):
     self.layers = len(layers)
@@ -41,21 +36,24 @@ def __init__(self, layers):
     self.b = [np.random.randn(x, 1) for x in layers[1:]]
     self.Errors = []
 ```
-self.w and self.b is weights and biases  
-It's list of matrix  
-* weights is (n x m) matrix  
-n: number of neurol of this layer  
-m: number of input data  
-* biases is (j x k) matrix  
-j: number of neuron of this layer  
-k: 1(constant)  
-biases is matirx but its can use vector  
+self.wとself.bは重みとバイアス
+これらは行列のリストとして定義される
+* 重み(self.w)はn行m列の行列
+n: その層のニューロンの数
+m: 入力データの数
+* バイアス(self.b)はj行1列の行列
+j: その層のニューロンの数
+バイアスはベクトルとして定義されているが1列の行列として扱うことにする
 
 #### def train
 ```python
 def train(self, training_data, epoch=10, mini_batch_size=2, learning_rate=0.5, error_log=False):
     for count in xrange(epoch):
         mini_batches = [training_data[x:x + mini_batch_size] for x in xrange(0, len(training_data), mini_batch_size)]
+```
+このコードでは訓練データからミニバッチに切り分けている
+そして分けたミニバッチでネットワークを訓練している
+```python
         for m in mini_batch:
             self.update_mini_batch(m, learning_rate)
 ```
