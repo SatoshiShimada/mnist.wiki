@@ -4,10 +4,10 @@
 * numpy
 
 ## ネットワークの情報
-| Functions |  |
+| 関数 |  |
 |:-------------------:|:----------------:|
-| Activation function | sigmoid function |
-| cost function | mean squared error |
+| 活性化関数 | シグモイド関数 |
+| コスト関数 | 平均2乗誤差 |
 
 ### 活性化関数
 ```python
@@ -19,8 +19,8 @@ def sigmoid_prime(x):
 sigmoid_vec = numpy.vectorize(sigmoid)
 sigmoid_prime_vec = numpy.vectorize(sigmoid_prime)
 ```
-このコードは以下の関数（シグモイド関数）を表したもの
-さらにそれをnumpy.vectorize()によってベクトル化している
+このコードは以下の関数（シグモイド関数）を表したもの  
+さらにそれをnumpy.vectorize()によってベクトル化している  
 ```
 f(x) = 1.0 / (1.0 + Exp(-x))
 f'(x) = f(x) * (1.0 + f(x))
@@ -36,14 +36,14 @@ def __init__(self, layers):
     self.b = [np.random.randn(x, 1) for x in layers[1:]]
     self.Errors = []
 ```
-self.wとself.bは重みとバイアス
-これらは行列のリストとして定義される
-* 重み(self.w)はn行m列の行列
-n: その層のニューロンの数
-m: 入力データの数
-* バイアス(self.b)はj行1列の行列
-j: その層のニューロンの数
-バイアスはベクトルとして定義されているが1列の行列として扱うことにする
+self.wとself.bは重みとバイアス  
+これらは行列のリストとして定義される  
+* 重み(self.w)はn行m列の行列  
+n: その層のニューロンの数  
+m: 入力データの数  
+* バイアス(self.b)はj行1列の行列  
+j: その層のニューロンの数  
+バイアスはベクトルとして定義されているが1列の行列として扱うことにする  
 
 #### def train
 ```python
@@ -51,8 +51,8 @@ def train(self, training_data, epoch=10, mini_batch_size=2, learning_rate=0.5, e
     for count in xrange(epoch):
         mini_batches = [training_data[x:x + mini_batch_size] for x in xrange(0, len(training_data), mini_batch_size)]
 ```
-このコードでは訓練データからミニバッチに切り分けている
-そして分けたミニバッチでネットワークを訓練している
+このコードでは訓練データからミニバッチに切り分けている  
+そして分けたミニバッチでネットワークを訓練している  
 ```python
         for m in mini_batch:
             self.update_mini_batch(m, learning_rate)
