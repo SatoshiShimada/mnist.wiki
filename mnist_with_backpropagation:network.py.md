@@ -12,9 +12,9 @@
 ### 活性化関数
 活性化関数はシグモイド関数を用いている  
 シグモイド関数は以下のようなものである  
-![https://github.com/satoshishimada/mnist/wiki/images/sigmoid_formula.png](fig. 1)  
+![fig. 1](https://github.com/satoshishimada/mnist/wiki/images/sigmoid_formula.png)  
 この関数のグラフを示す  
-![https://github.com/satoshishimada/mnist/wiki/images/sigmoid_graph.png](fig. 2)  
+![fig. 2](https://github.com/satoshishimada/mnist/wiki/images/sigmoid.png)  
 この関数をコード化すると以下のようになる  
 さらにそれをnumpy.vectorize()によってベクトル化している 
 ```pthon
