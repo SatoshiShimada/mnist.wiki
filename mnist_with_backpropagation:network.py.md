@@ -16,6 +16,8 @@
 f(x) = 1.0 / (1.0 + Exp(-x))
 f'(x) = f(x) * (1.0 + f(x))
 ```
+この関数のグラフを示す  
+![https://github.com/satoshishimada/mnist/wiki/images/sigmoid.png](fig. 1)  
 この関数をコード化すると以下のようになる  
 さらにそれをnumpy.vectorize()によってベクトル化している 
 ```pthon
