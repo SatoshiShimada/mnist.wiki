@@ -14,11 +14,11 @@
 シグモイド関数は以下のようなものである  
 ![fig. 1](https://github.com/satoshishimada/mnist/wiki/images/sigmoid_formula.png)  
 この関数のグラフを示す  
-![fig. 2](https://github.com/satoshishimada/mnist/wiki/images/sigmoid.png)  
+![fig. 2](https://github.com/satoshishimada/mnist/wiki/images/sigmoid_graph.png)  
 この関数をコード化すると以下のようになる  
 さらにそれをnumpy.vectorize()によってベクトル化している 
-```pthon
-ef sigmoid(x):
+```python
+def sigmoid(x):
     return 1.0 / (1.0 + np.exp(-x))
 def sigmoid_prime(x):
     return sigmoid(x) * (1.0 - sigmoid(x))
@@ -29,6 +29,12 @@ sigmoid_prime_vec = numpy.vectorize(sigmoid_prime)
 
 ### class Network
 #### __init__ 関数
+ネットワークの重みとバイアスを乱数を用いて初期化
+* 重み(self.w)はn行m列の行列  
+n: その層のニューロンの数  
+m: 入力データの数  
+* バイアス(self.b)はj行1列の行列  
+j: その層のニューロンの数  
 ```python
 def __init__(self, layers):
     self.layers = len(layers)
@@ -37,13 +43,7 @@ def __init__(self, layers):
     self.b = [np.random.randn(x, 1) for x in layers[1:]]
     self.Errors = []
 ```
-self.wとself.bは重みとバイアス  
-これらは行列のリストとして定義される  
-* 重み(self.w)はn行m列の行列  
-n: その層のニューロンの数  
-m: 入力データの数  
-* バイアス(self.b)はj行1列の行列  
-j: その層のニューロンの数  
+これらは行列のリストとして定義されている  
 バイアスはベクトルとして定義されているが1列の行列として扱うことにする  
 
 #### train関数
