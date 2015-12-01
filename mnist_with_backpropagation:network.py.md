@@ -10,20 +10,22 @@
 | コスト関数 | 平均2乗誤差 |
 
 ### 活性化関数
-```python
-def sigmoid(x):
+活性化関数はシグモイド関数を用いている  
+シグモイド関数は以下のようなものである  
+```
+f(x) = 1.0 / (1.0 + Exp(-x))
+f'(x) = f(x) * (1.0 + f(x))
+```
+この関数をコード化すると以下のようになる  
+さらにそれをnumpy.vectorize()によってベクトル化している 
+```pthon
+ef sigmoid(x):
     return 1.0 / (1.0 + np.exp(-x))
 def sigmoid_prime(x):
     return sigmoid(x) * (1.0 - sigmoid(x))
 
 sigmoid_vec = numpy.vectorize(sigmoid)
 sigmoid_prime_vec = numpy.vectorize(sigmoid_prime)
-```
-このコードは以下の関数（シグモイド関数）を表したもの  
-さらにそれをnumpy.vectorize()によってベクトル化している  
-```
-f(x) = 1.0 / (1.0 + Exp(-x))
-f'(x) = f(x) * (1.0 + f(x))
 ```
 
 ### class Network
@@ -45,7 +47,7 @@ m: 入力データの数
 j: その層のニューロンの数  
 バイアスはベクトルとして定義されているが1列の行列として扱うことにする  
 
-#### def train
+#### train関数
 ```python
 def train(self, training_data, epoch=10, mini_batch_size=2, learning_rate=0.5, error_log=False):
     for count in xrange(epoch):
@@ -58,7 +60,7 @@ def train(self, training_data, epoch=10, mini_batch_size=2, learning_rate=0.5, e
             self.update_mini_batch(m, learning_rate)
 ```
 
-#### def update_mini_batch
+#### update_mini_batch関数
 ```python
 def update_mini_batch(self, mini_batch, learning_rate):
     N = len(mini_batch)
