@@ -12,12 +12,9 @@
 ### 活性化関数
 活性化関数はシグモイド関数を用いている  
 シグモイド関数は以下のようなものである  
-```
-f(x) = 1.0 / (1.0 + Exp(-x))
-f'(x) = f(x) * (1.0 + f(x))
-```
+![https://github.com/satoshishimada/mnist/wiki/images/sigmoid_formula.png](fig. 1)  
 この関数のグラフを示す  
-![https://github.com/satoshishimada/mnist/wiki/images/sigmoid.png](fig. 1)  
+![https://github.com/satoshishimada/mnist/wiki/images/sigmoid_graph.png](fig. 2)  
 この関数をコード化すると以下のようになる  
 さらにそれをnumpy.vectorize()によってベクトル化している 
 ```pthon
