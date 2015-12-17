@@ -2,4 +2,4 @@
 
 ## Image
 ### mnist_and_soccerball
-![GUI Image](https://raw.github.com/satoshishimada/mnist/wiki/images/interface_image.png)
+[[images/interface_image.png]]
